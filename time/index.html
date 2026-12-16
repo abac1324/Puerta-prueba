@@ -53,7 +53,8 @@ var CONFIG = {
   function redirectUrl(){ return location.origin + location.pathname; }
 
   if(!window.supabase){ msg("No se pudo cargar el inicio de sesión. Recarga la página."); spin(false); return; }
-  var SB = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
+  // misma clave de sesión y flujo que la app (storageKey "abac-time", PKCE): si no, la app no ve la sesión y vuelve a pedir login en bucle.
+  var SB = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth:{ storageKey:"abac-time", flowType:"pkce" } });
 
   function msLogin(force){
     msg("Conectando con Microsoft…"); spin(true); show("btnMs",false);
